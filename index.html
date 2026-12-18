@@ -2,60 +2,159 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14532d">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b50">
+<meta name="description" content="رفيق الإنجاز — نظّم دراستك وعبادتك وعاداتك وحياتك اليومية.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>رفيق الإنجاز</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17251c;background:#f3f7f3}
-*{box-sizing:border-box}body{margin:0;padding:18px}.wrap{max-width:720px;margin:auto}
-header{background:#14532d;color:white;padding:22px;border-radius:20px}
-h1{margin:0 0 8px;font-size:28px}header p{margin:0;opacity:.9}
-.summary,.day{background:white;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 10px #16351b12}
-.progress{height:12px;background:#e5eee7;border-radius:20px;overflow:hidden;margin:12px 0 6px}
-#bar{height:100%;width:0;background:#22a06b;transition:width .2s}
-.day h2{font-size:19px;margin:0 0 12px;color:#14532d}
-.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid #edf1ed;line-height:1.6}
-.task input{width:21px;height:21px;accent-color:#16834f;flex-shrink:0;margin-top:2px}
-.task.done span{text-decoration:line-through;color:#819087}
-small{color:#526458}
-button{border:0;background:#14532d;color:white;padding:10px 14px;border-radius:10px;font:inherit;margin-top:10px}
+:root{--navy:#102b50;--navy2:#1c426f;--blue:#2f6cae;--pale:#edf4fb;--bg:#f4f7fb;--card:#fff;--ink:#17283d;--muted:#718096;--line:#e2eaf3;--good:#16845b;--danger:#bd3d4b;--shadow:0 8px 24px #102b500d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:88px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:850px;margin:auto;padding:14px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;padding:22px;border-radius:22px;box-shadow:var(--shadow)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:25px;font-weight:800}.sub{opacity:.85;font-size:13px;margin-top:5px}.date{font-size:13px;opacity:.9}
+h2{font-size:19px;margin:20px 2px 10px}.muted{color:var(--muted);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:12px;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.stat{background:#ffffff18;border:1px solid #ffffff28;border-radius:14px;padding:12px}.stat b{display:block;font-size:23px}.stat span{font-size:12px;opacity:.9}
+.progress{height:10px;background:#e8eef5;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#3f8bd4,#24a477);border-radius:20px;transition:width .2s}
+.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
+.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--navy);color:#fff;font-weight:650}.btn.secondary{background:var(--pale);color:var(--navy)}.btn.danger{background:#fff0f1;color:var(--danger)}.btn.small{padding:7px 10px;font-size:13px}.btn.full{width:100%}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);outline-color:var(--blue)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.task{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}.task input{width:20px;height:20px;accent-color:var(--good);margin-top:2px;flex:none}.task.done .taskname{text-decoration:line-through;color:#8795a5}.taskname{font-weight:650}.meta{font-size:12px;color:var(--muted);margin-top:4px}.taskactions{display:flex;gap:5px;margin-right:auto}.pill{display:inline-block;background:var(--pale);color:var(--navy);padding:4px 8px;border-radius:20px;font-size:11px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom));}
+.tabwrap{max-width:850px;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tab{border:0;background:transparent;color:var(--muted);padding:7px 2px;border-radius:12px;font-size:11px}.tab strong{display:block;font-size:19px;margin-bottom:2px}.tab.active{background:var(--pale);color:var(--navy);font-weight:800}
+.view{display:none}.view.active{display:block}.empty{text-align:center;color:var(--muted);padding:24px 8px}
+.habit{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}
+.weekgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.daybox{border:1px solid var(--line);border-radius:14px;padding:11px;background:#fff}.daybox b{display:block;color:var(--navy);margin-bottom:5px}
+.notice{background:#eef6ff;border:1px solid #d8e8f8;color:#25496f;padding:12px;border-radius:13px;font-size:13px;line-height:1.7}
+@media(min-width:620px){.weekgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:420px){.app{padding:10px}.formgrid{grid-template-columns:1fr}.brand{font-size:22px}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:20px}}
 </style>
 </head>
-<body><main class="wrap">
-<header><h1>رفيق الإنجاز</h1><p>خطوة كل يوم… حتى تصل إلى حلمك.</p></header>
-<section class="summary"><strong>إنجاز الأسبوع الأول</strong><div class="progress"><div id="bar"></div></div><strong id="count">0 من 21 مهمة</strong> <small id="percent">— 0%</small><br><button id="reset">إعادة ضبط إنجاز الأسبوع</button></section>
-<div id="days"></div>
+<body>
+<main class="app">
+<header>
+ <div class="top"><div><div class="brand">رفيق الإنجاز</div><div class="sub">خطوة كل يوم… نحو حياة أكثر اتزانًا</div></div><div class="date" id="today"></div></div>
+ <div class="stats">
+  <div class="stat"><b id="doneCount">0</b><span>مهمة مكتملة</span></div>
+  <div class="stat"><b id="leftCount">0</b><span>مهمة متبقية</span></div>
+  <div class="stat"><b id="rate">0%</b><span>إنجاز اليوم</span></div>
+ </div>
+</header>
+
+<section id="home" class="view active">
+ <h2>ملخص اليوم</h2>
+ <div class="card"><div class="row between"><b>تقدمك اليوم</b><span id="progressLabel" class="muted">0%</span></div><div class="progress"><div class="bar" id="progressBar"></div></div><div class="muted" id="encourage">ابدأ بمهمة صغيرة، فكل إنجاز له قيمة.</div></div>
+ <div class="row between"><h2>مهام اليوم</h2><button class="btn small" onclick="openTask()">＋ إضافة مهمة</button></div>
+ <div class="card" id="todayTasks"></div>
+ <h2>تذكير لطيف</h2><div class="notice">لا تجعل كثرة الأهداف تثقل عليك؛ خذ بالأسباب، وأحسن ترتيب يومك، واستعن بالله.</div>
+</section>
+
+<section id="tasks" class="view">
+ <div class="row between wrap"><h2>إدارة المهام</h2><button class="btn" onclick="openTask()">＋ مهمة جديدة</button></div>
+ <div class="card">
+  <div class="formgrid">
+   <div><label>ابحث عن مهمة</label><input id="searchTask" placeholder="اكتب اسم المهمة..." oninput="renderTasks()"></div>
+   <div><label>التصنيف</label><select id="filterCategory" onchange="renderTasks()"><option value="">كل التصنيفات</option><option>الدراسة</option><option>العبادة</option><option>الصحة</option><option>الأسرة</option><option>شخصي</option><option>عمل</option><option>أخرى</option></select></div>
+  </div>
+  <div id="allTasks"></div>
+ </div>
+</section>
+
+<section id="schedule" class="view">
+ <h2>مخطط الأسبوع</h2>
+ <div class="muted">توزيع مهامك حسب اليوم — أضف المهمة وحدد تاريخها لتظهر هنا.</div>
+ <div class="weekgrid" id="weekGrid"></div>
+ <h2>العادات اليومية</h2>
+ <div class="card">
+  <div class="row"><input id="habitInput" placeholder="أضف عادة مثل قراءة القرآن" /><button class="btn" onclick="addHabit()">إضافة</button></div>
+  <div id="habits"></div>
+ </div>
+</section>
+
+<section id="reports" class="view">
+ <h2>تقارير الإنجاز</h2>
+ <div class="card">
+  <div class="row between"><span>إجمالي المهام</span><b id="totalReport">0</b></div>
+  <div class="row between"><span>المهام المكتملة</span><b id="doneReport">0</b></div>
+  <div class="row between"><span>المهام المتبقية</span><b id="pendingReport">0</b></div>
+  <div class="row between"><span>نسبة الإنجاز الكلية</span><b id="overallReport">0%</b></div>
+  <div class="progress"><div class="bar" id="overallBar"></div></div>
+ </div>
+ <h2>إنجاز آخر 7 أيام</h2><div class="card" id="weeklyReport"></div>
+</section>
+
+<section id="settings" class="view">
+ <h2>الإعدادات والنسخ الاحتياطي</h2>
+ <div class="card">
+  <b>حفظ بياناتك</b><p class="muted">تُحفظ المهام والعادات على هذا الجهاز تلقائيًا. خذ نسخة احتياطية دوريًا.</p>
+  <button class="btn full" onclick="exportData()">تنزيل نسخة احتياطية</button>
+  <label>استعادة نسخة احتياطية</label><input type="file" id="importFile" accept="application/json" onchange="importData(event)">
+ </div>
+ <div class="card">
+  <b>إدارة البيانات</b><p class="muted">يمكنك حذف جميع المهام والعادات من هذا الجهاز. لا يمكن التراجع عن ذلك.</p>
+  <button class="btn danger full" onclick="clearData()">مسح جميع البيانات</button>
+ </div>
+ <div class="card"><b>حول التطبيق</b><p class="muted">رفيق الإنجاز — الإصدار المتكامل 2.0<br>تصميم أزرق داكن وأبيض.</p></div>
+</section>
 </main>
+
+<nav class="tabs"><div class="tabwrap">
+ <button class="tab active" data-tab="home" onclick="showTab('home',this)"><strong>⌂</strong>الرئيسية</button>
+ <button class="tab" data-tab="tasks" onclick="showTab('tasks',this)"><strong>☑</strong>المهام</button>
+ <button class="tab" data-tab="schedule" onclick="showTab('schedule',this)"><strong>▦</strong>الجدول</button>
+ <button class="tab" data-tab="reports" onclick="showTab('reports',this)"><strong>▥</strong>التقارير</button>
+ <button class="tab" data-tab="settings" onclick="showTab('settings',this)"><strong>⚙</strong>الإعدادات</button>
+</div></nav>
+
+<dialog id="taskDialog" style="border:0;border-radius:18px;width:min(94%,520px);padding:20px;box-shadow:0 20px 70px #0003">
+ <form id="taskForm" onsubmit="saveTask(event)">
+  <div class="row between"><h2 id="dialogTitle" style="margin:0">إضافة مهمة</h2><button type="button" class="btn secondary small" onclick="taskDialog.close()">إغلاق</button></div>
+  <input type="hidden" id="taskId">
+  <label>اسم المهمة</label><input id="taskTitle" required maxlength="100" placeholder="مثال: مذاكرة الكيمياء">
+  <div class="formgrid">
+   <div><label>التصنيف</label><select id="taskCategory"><option>الدراسة</option><option>العبادة</option><option>الصحة</option><option>الأسرة</option><option>شخصي</option><option>عمل</option><option>أخرى</option></select></div>
+   <div><label>الأولوية</label><select id="taskPriority"><option value="عالية">عالية</option><option value="متوسطة" selected>متوسطة</option><option value="منخفضة">منخفضة</option></select></div>
+  </div>
+  <div class="formgrid">
+   <div><label>التاريخ</label><input id="taskDate" type="date" required></div>
+   <div><label>الوقت (اختياري)</label><input id="taskTime" type="time"></div>
+  </div>
+  <label>تفاصيل (اختياري)</label><textarea id="taskNotes" rows="2" placeholder="تفاصيل أو خطوات المهمة"></textarea>
+  <button class="btn full" type="submit" style="margin-top:16px">حفظ المهمة</button>
+ </form>
+</dialog>
+
 <script>
-const plan=[
-["السبت 19 ديسمبر",["كيمياء جديدة","أحياء متراكم 1","نحو مراجعة 1"]],
-["الأحد 20 ديسمبر",["كيمياء متراكم 1","فيزياء متراكم 1","صرف جديد"]],
-["الاثنين 21 ديسمبر",["استاتيكا متراكم 1","تفاضل متراكم 1","صرف متراكم 1"]],
-["الثلاثاء 22 ديسمبر",["رياضيات جديدة","كيمياء متراكم 2","أدب 1"]],
-["الأربعاء 23 ديسمبر",["أحياء جديدة","فيزياء متراكم 2","فقه جديد"]],
-["الخميس 24 ديسمبر",["أحياء متراكم 2","استاتيكا متراكم 2","نصوص 1"]],
-["الجمعة 25 ديسمبر",["إنجليزي جديد","رياضيات جديدة","توحيد 1"]]
-];
-const key="rafiq-week1-progress";
-let done=JSON.parse(localStorage.getItem(key)||"{}");
-const days=document.getElementById("days");
-plan.forEach((day,i)=>{
- const section=document.createElement("section");section.className="day";
- const h=document.createElement("h2");h.textContent=day[0];section.append(h);
- day[1].forEach((task,j)=>{
-  const id=i+"-"+j,label=document.createElement("label");label.className="task"+(done[id]?" done":"");
-  const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!done[id];
-  const span=document.createElement("span");span.textContent=task;
-  cb.addEventListener("change",()=>{done[id]=cb.checked;localStorage.setItem(key,JSON.stringify(done));label.classList.toggle("done",cb.checked);update()});
-  label.append(cb,span);section.append(label);
- });
- days.append(section);
-});
-function update(){const n=Object.values(done).filter(Boolean).length,p=Math.round(n/21*100);document.getElementById("bar").style.width=p+"%";document.getElementById("count").textContent=n+" من 21 مهمة";document.getElementById("percent").textContent="— "+p+"%"}
-document.getElementById("reset").addEventListener("click",()=>{if(confirm("هل تريد إعادة ضبط إنجاز الأسبوع؟")){done={};localStorage.removeItem(key);document.querySelectorAll(".task input").forEach(x=>x.checked=false);document.querySelectorAll(".task").forEach(x=>x.classList.remove("done"));update()}});
-update();
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
+const KEY='rafiq-alinjaz-v2';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{tasks:[],habits:[]};
+const $=id=>document.getElementById(id);
+const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function showTab(id,el){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===el));}
+function showTask(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div class="grow"><div class="taskname">${esc(t.title)}</div><div class="meta">${esc(t.category)} · ${esc(t.date)} ${t.time?'· '+esc(t.time):''} · أولوية ${esc(t.priority)} ${t.notes?'· '+esc(t.notes):''}</div></div><div class="taskactions"><button class="btn secondary small" onclick="editTask('${t.id}')">تعديل</button><button class="btn danger small" onclick="deleteTask('${t.id}')">حذف</button></div></div>`}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openTask(){ $('taskForm').reset();$('taskId').value='';$('taskDate').value=today();$('dialogTitle').textContent='إضافة مهمة';$('taskDialog').showModal()}
+function editTask(id){let t=data.tasks.find(x=>x.id===id);if(!t)return;$('taskId').value=t.id;$('taskTitle').value=t.title;$('taskCategory').value=t.category;$('taskPriority').value=t.priority;$('taskDate').value=t.date;$('taskTime').value=t.time||'';$('taskNotes').value=t.notes||'';$('dialogTitle').textContent='تعديل المهمة';$('taskDialog').showModal()}
+function saveTask(e){e.preventDefault();let id=$('taskId').value;let obj={id:id||uid(),title:$('taskTitle').value.trim(),category:$('taskCategory').value,priority:$('taskPriority').value,date:$('taskDate').value,time:$('taskTime').value,notes:$('taskNotes').value.trim(),done:id?(data.tasks.find(x=>x.id===id)?.done||false):false};if(id)data.tasks=data.tasks.map(t=>t.id===id?obj:t);else data.tasks.push(obj);$('taskDialog').close();save()}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function deleteTask(id){if(confirm('هل تريد حذف هذه المهمة؟')){data.tasks=data.tasks.filter(t=>t.id!==id);save()}}
+function renderTasks(){let q=$('searchTask').value.trim().toLowerCase(),cat=$('filterCategory').value;let list=data.tasks.filter(t=>(!q||t.title.toLowerCase().includes(q))&&(!cat||t.category===cat)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));$('allTasks').innerHTML=list.length?list.map(showTask).join(''):'<div class="empty">لا توجد مهام مطابقة. أضف مهمتك الأولى!</div>'}
+function addHabit(){let v=$('habitInput').value.trim();if(!v)return;data.habits.push({id:uid(),title:v,days:{}});$('habitInput').value='';save()}
+function toggleHabit(id){let h=data.habits.find(x=>x.id===id);if(h){h.days[today()]=!h.days[today()];save()}}
+function removeHabit(id){if(confirm('حذف هذه العادة؟')){data.habits=data.habits.filter(h=>h.id!==id);save()}}
+function renderHabits(){$('habits').innerHTML=data.habits.length?data.habits.map(h=>`<div class="habit"><div><b>${esc(h.title)}</b><div class="meta">إنجاز اليوم</div></div><div class="row"><input style="width:20px;height:20px" type="checkbox" ${h.days[today()]?'checked':''} onchange="toggleHabit('${h.id}')"><button class="btn danger small" onclick="removeHabit('${h.id}')">حذف</button></div></div>`).join(''):'<div class="empty">أضف عادة تريد المحافظة عليها.</div>'}
+function renderWeek(){let d=new Date(),day=d.getDay(),start=new Date(d);start.setDate(d.getDate()-((day+6)%7));let names=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];$('weekGrid').innerHTML=names.map((n,i)=>{let x=new Date(start);x.setDate(start.getDate()+i);let ds=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');let ts=data.tasks.filter(t=>t.date===ds);return `<div class="daybox"><b>${n} · ${x.getDate()}/${x.getMonth()+1}</b><div class="meta">${ts.length} مهام</div>${ts.length?ts.map(t=>`<div class="meta" style="margin-top:7px">${t.done?'✓':'○'} ${esc(t.title)}</div>`).join(''):'<div class="meta">لا توجد مهام</div>'}</div>`}).join('')}
+function render(){let td=today(),tod=data.tasks.filter(t=>t.date===td),done=tod.filter(t=>t.done).length,rate=tod.length?Math.round(done/tod.length*100):0,allDone=data.tasks.filter(t=>t.done).length,all=data.tasks.length;
+$('today').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});$('doneCount').textContent=done;$('leftCount').textContent=tod.length-done;$('rate').textContent=rate+'%';$('progressLabel').textContent=rate+'%';$('progressBar').style.width=rate+'%';$('encourage').textContent=rate===100&&tod.length?'أحسنت! أتممت مهام اليوم.':'ابدأ بمهمة صغيرة، فكل إنجاز له قيمة.';$('todayTasks').innerHTML=tod.length?tod.map(showTask).join(''):'<div class="empty">لا توجد مهام اليوم. اضغط «إضافة مهمة» وابدأ التخطيط.</div>';
+$('totalReport').textContent=all;$('doneReport').textContent=allDone;$('pendingReport').textContent=all-allDone;$('overallReport').textContent=(all?Math.round(allDone/all*100):0)+'%';$('overallBar').style.width=(all?Math.round(allDone/all*100):0)+'%';
+let last=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');let a=data.tasks.filter(t=>t.date===ds),n=a.filter(t=>t.done).length;last.push(`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${d.toLocaleDateString('ar-EG',{weekday:'short',day:'numeric'})}</span><b>${n}/${a.length}</b></div>`)}$('weeklyReport').innerHTML=last.join('');
+renderTasks();renderHabits();renderWeek();}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rafiq-alinjaz-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.tasks)||!Array.isArray(x.habits))throw Error();data=x;save();alert('تم استعادة النسخة الاحتياطية.')}catch{alert('الملف غير صالح.')}};r.readAsText(f)}
+function clearData(){if(confirm('تأكيد مسح جميع المهام والعادات؟')){data={tasks:[],habits:[]};save()}}
+render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 </script>
 </body></html>

@@ -1,11 +1,18 @@
 {
   "name": "رفيق الإنجاز",
   "short_name": "رفيق الإنجاز",
-  "description": "متابعة المهام اليومية والإنجاز الدراسي",
+  "description": "تنظيم الدراسة والعبادة والعادات والمهام الشخصية",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f7f3",
-  "theme_color": "#14532d",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "background_color": "#f4f7fb",
+  "theme_color": "#102b50",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
