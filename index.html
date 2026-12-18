@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>رفيق الإنجاز</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17251c;background:#f3f7f3}
+*{box-sizing:border-box}body{margin:0;padding:18px}.wrap{max-width:720px;margin:auto}
+header{background:#14532d;color:white;padding:22px;border-radius:20px}
+h1{margin:0 0 8px;font-size:28px}header p{margin:0;opacity:.9}
+.summary,.day{background:white;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 10px #16351b12}
+.progress{height:12px;background:#e5eee7;border-radius:20px;overflow:hidden;margin:12px 0 6px}
+#bar{height:100%;width:0;background:#22a06b;transition:width .2s}
+.day h2{font-size:19px;margin:0 0 12px;color:#14532d}
+.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid #edf1ed;line-height:1.6}
+.task input{width:21px;height:21px;accent-color:#16834f;flex-shrink:0;margin-top:2px}
+.task.done span{text-decoration:line-through;color:#819087}
+small{color:#526458}
+button{border:0;background:#14532d;color:white;padding:10px 14px;border-radius:10px;font:inherit;margin-top:10px}
+</style>
+</head>
+<body><main class="wrap">
+<header><h1>رفيق الإنجاز</h1><p>خطوة كل يوم… حتى تصل إلى حلمك.</p></header>
+<section class="summary"><strong>إنجاز الأسبوع الأول</strong><div class="progress"><div id="bar"></div></div><strong id="count">0 من 21 مهمة</strong> <small id="percent">— 0%</small><br><button id="reset">إعادة ضبط إنجاز الأسبوع</button></section>
+<div id="days"></div>
+</main>
+<script>
+const plan=[
+["السبت 19 ديسمبر",["كيمياء جديدة","أحياء متراكم 1","نحو مراجعة 1"]],
+["الأحد 20 ديسمبر",["كيمياء متراكم 1","فيزياء متراكم 1","صرف جديد"]],
+["الاثنين 21 ديسمبر",["استاتيكا متراكم 1","تفاضل متراكم 1","صرف متراكم 1"]],
+["الثلاثاء 22 ديسمبر",["رياضيات جديدة","كيمياء متراكم 2","أدب 1"]],
+["الأربعاء 23 ديسمبر",["أحياء جديدة","فيزياء متراكم 2","فقه جديد"]],
+["الخميس 24 ديسمبر",["أحياء متراكم 2","استاتيكا متراكم 2","نصوص 1"]],
+["الجمعة 25 ديسمبر",["إنجليزي جديد","رياضيات جديدة","توحيد 1"]]
+];
+const key="rafiq-week1-progress";
+let done=JSON.parse(localStorage.getItem(key)||"{}");
+const days=document.getElementById("days");
+plan.forEach((day,i)=>{
+ const section=document.createElement("section");section.className="day";
+ const h=document.createElement("h2");h.textContent=day[0];section.append(h);
+ day[1].forEach((task,j)=>{
+  const id=i+"-"+j,label=document.createElement("label");label.className="task"+(done[id]?" done":"");
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!done[id];
+  const span=document.createElement("span");span.textContent=task;
+  cb.addEventListener("change",()=>{done[id]=cb.checked;localStorage.setItem(key,JSON.stringify(done));label.classList.toggle("done",cb.checked);update()});
+  label.append(cb,span);section.append(label);
+ });
+ days.append(section);
+});
+function update(){const n=Object.values(done).filter(Boolean).length,p=Math.round(n/21*100);document.getElementById("bar").style.width=p+"%";document.getElementById("count").textContent=n+" من 21 مهمة";document.getElementById("percent").textContent="— "+p+"%"}
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("هل تريد إعادة ضبط إنجاز الأسبوع؟")){done={};localStorage.removeItem(key);document.querySelectorAll(".task input").forEach(x=>x.checked=false);document.querySelectorAll(".task").forEach(x=>x.classList.remove("done"));update()}});
+update();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
+</script>
+</body></html>
